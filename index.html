@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbearia Tapa No Visu</title>
+<meta name="description" content="Barbearia Tapa No Visu — Barbearia — em Centro, Promissão — nota 4,8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f3ebdd%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2256%25%22%20text-anchor%3D%22middle%22%20font-family%3D%22serif%22%20font-size%3D%2234%22%20fill%3D%22%231a1713%22%3EBT%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=Archivo:wght@400;500;600;700&display=swap">
+<style>
+:root{ --bg:#f3ebdd; --fg:#1a1713; --muted:#5e4f43; --line:#d8c8b3; --wine:#5a1f2a; --brass:#a06b3a; --display:'Bodoni Moda', Didot, serif; --body:'Archivo', system-ui, sans-serif; }
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+header{padding:32px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+header .brand{font-family:var(--display);font-size:1.5rem;color:var(--wine);letter-spacing:1px;text-transform:uppercase}
+nav a{color:var(--fg);text-decoration:none;margin-left:18px;font-weight:500;font-size:.9rem;letter-spacing:.5px;text-transform:uppercase}
+.hero{padding:72px 0;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding:48px 0}}
+.eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:18px}
+h1{font-family:var(--display);font-size:clamp(2.6rem,6vw,5rem);line-height:.95;margin:0 0 22px;font-style:italic}
+.name-long{font-size:clamp(2.2rem,5vw,3.6rem)}
+.intro{font-size:1.15rem;color:var(--muted);max-width:46ch;margin:0 0 26px}
+.btn{display:inline-block;padding:14px 26px;background:var(--wine);color:var(--bg);border-radius:0;text-decoration:none;font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:.85rem}
+.hero-photo,.hero-fallback{border:8px solid #fff;box-shadow:0 18px 60px -20px rgba(0,0,0,.3);background:#d8c8b3;aspect-ratio:3/4;overflow:hidden}
+.hero-fallback{display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:6rem;color:var(--wine)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.proof{margin-top:18px;color:var(--brass);font-family:var(--display);font-style:italic;font-size:1.1rem}
+.proof strong{color:var(--wine);font-weight:700}
+section{padding:80px 0;border-top:1px solid var(--line)}
+section h2{font-family:var(--display);font-size:2.4rem;margin:0 0 28px;font-style:italic}
+.services{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.services li{padding:24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.services li strong{display:block;font-family:var(--display);font-size:1.3rem;margin-bottom:6px;color:var(--wine)}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.steps li{padding:24px;border:1px solid var(--line);background:#fff}
+.steps li .num{display:inline-block;font-family:var(--display);font-size:2rem;color:var(--brass);margin-bottom:6px}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.review{padding:24px;border:1px solid var(--line);background:#fff}
+.review-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--wine);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--display)}
+.review-head strong{display:block}
+.review-head .when,.review-head .rating{display:block;color:var(--muted);font-size:.85rem}
+.review blockquote{margin:0;white-space:pre-line}
+.hours{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
+.hours tr{border-bottom:1px solid var(--line)}
+.hours th,.hours td{text-align:left;padding:14px 16px;font-weight:400}
+.hours tr.is-today{background:rgba(160,107,58,.08)}
+.hours tr.is-today th{color:var(--wine)}
+.hours tr.is-closed{color:var(--muted)}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{padding:6px 14px;border:1px solid var(--line);background:#fff;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase}
+.faq-item{padding:18px 0;border-bottom:1px solid var(--line)}
+.faq-item summary{cursor:pointer;font-family:var(--display);font-size:1.2rem;font-style:italic}
+.faq-item p{margin:12px 0 0;color:var(--muted)}
+.cta{padding:96px 0;text-align:center;background:var(--wine);color:var(--bg);border-top:none}
+.cta h2{font-family:var(--display);color:var(--bg);font-style:italic}
+.cta .btn{background:var(--brass);color:var(--bg)}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+</style>
+
+<style id="gm-extra-style">
+:root {
+  --g-bg: #f3ebdd;
+  --g-ink: #1a1713;
+  --g-muted: color-mix(in srgb, #1a1713 50%, #f3ebdd);
+  --g-line: color-mix(in srgb, #1a1713 12%, #f3ebdd);
+  --g-card: color-mix(in srgb, #f3ebdd 70%, #1a1713 4%);
+  --sans: 'Bodoni Moda', 'Archivo', system-ui, sans-serif;
+  --serif: 'Bodoni Moda', Georgia, serif;
+}
+.gmx { font-family: var(--sans); width: min(1180px, calc(100% - 80px)); margin: 64px auto; }
+img { max-width: 100%; }
+.hero > * { min-width: 0; }
+@media (max-width: 860px) { .gmx { width: calc(100% - 48px); } }
+@media (max-width: 600px) { .gmx { width: calc(100% - 32px); } }
+.gmx h2 { font-family: var(--serif); font-size: 2rem; margin: 0 0 8px; color: var(--g-ink); }
+.gmx .kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: var(--g-muted); margin-bottom: 6px; }
+.gmx .lead { color: var(--g-muted); margin: 0 0 24px; max-width: 64ch; }
+.gmx-gallery .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+@media (max-width: 600px) { .gmx-gallery .grid { grid-template-columns: 1fr; } }
+.gmx-shot { margin: 0; background: var(--g-card); border: 1px solid var(--g-line); border-radius: 14px; overflow: hidden; }
+.gmx-shot:first-child { grid-column: span 2; }
+@media (max-width: 600px) { .gmx-shot:first-child { grid-column: auto; } }
+.gmx-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.gmx-shot:hover img { transform: scale(1.035); }
+.gmx-shot figcaption { padding: 8px 12px; font-size: 13px; color: var(--g-muted); }
+.gmx-data .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 760px) { .gmx-data .cards { grid-template-columns: 1fr; } }
+.gmx-card { padding: 16px; border: 1px solid var(--g-line); border-radius: 14px; background: var(--g-card); min-width: 0; overflow-wrap: anywhere; }
+.gmx-card-wide { grid-column: span 2; }
+@media (max-width: 760px) { .gmx-card-wide { grid-column: auto; } }
+.gmx-card h3 { font-family: var(--serif); margin: 0 0 10px; font-size: 1.1rem; }
+.gmx-card p, .gmx-card li { font-size: 14px; color: var(--g-ink); }
+.gmx-card ul { padding-left: 18px; margin: 6px 0; }
+.gmx-rating { display: flex; align-items: baseline; gap: 8px; font-family: var(--serif); }
+.gmx-rating .num { font-size: 2.4rem; font-weight: 700; }
+.gmx-rating .stars { color: var(--g-muted); }
+.gmx-bars { display: grid; grid-template-columns: 60px 1fr 40px; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; }
+.gmx-bars .bar { height: 8px; background: var(--g-line); border-radius: 4px; overflow: hidden; }
+.gmx-bars .bar > i { display: block; height: 100%; background: var(--g-ink); }
+.gmx-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
+.gmx-chips li { padding: 4px 10px; border: 1px solid var(--g-line); border-radius: 999px; font-size: 12px; }
+.gmx-attrib { margin-top: 18px; font-size: 12px; color: var(--g-muted); }
+.gmx-more { margin-top: 18px; border: 1px solid var(--g-line); border-radius: 14px; padding: 14px 18px; background: var(--g-card); }
+.gmx-more summary { cursor: pointer; color: var(--g-ink); font-size: 14px; }
+.gmx-more .grid { margin-top: 14px; }
+details.gmx-technical { font-size: 12px; color: var(--g-muted); }
+details.gmx-technical summary { cursor: pointer; padding: 8px 0; }
+.gmx-btns a { display: inline-block; margin-right: 8px; margin-top: 6px; padding: 6px 10px; border: 1px solid var(--g-line); border-radius: 999px; text-decoration: none; color: var(--g-ink); font-size: 12px; }
+@media (max-width: 640px) {
+  header { flex-wrap: wrap; align-items: flex-start; gap: 8px 16px; }
+  header nav { width: 100%; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  header nav a { margin-left: 0; }
+}
+</style></head>
+<body>
+<div class="wrap">
+<header><div class="brand">Barbearia Tapa No Visu</div><nav><a href="#sobre">Sobre</a><a href="#menu">Menu</a><a href="#avaliacoes">Avaliacoes</a><a href="#faq">FAQ</a></nav></header>
+
+<section class="hero">
+  <div>
+    <span class="eyebrow">Barbearia · Centro, Promissão</span>
+    <h1 class="">Barbearia Tapa No Visu: corte, barba e ritual</h1>
+    <p class="intro">Em Centro, Promissão, o barbeiro sabe o seu nome e o que fica bom no seu rosto.</p>
+    <a href="#contato" class="btn">Reservar horario no WhatsApp</a>
+    <p class="proof"><strong>4,8</strong> com 60 avaliacoes no Google</p>
+  </div>
+  <div><img class="hero-photo" src="assets/foto-1.jpg" alt="Barbearia Tapa No Visu" loading="eager" decoding="async"></div>
+</section>
+
+<section id="sobre"><h2>Sobre</h2><p class="intro">Em Centro, Promissão, o barbeiro sabe o seu nome e o que fica bom no seu rosto.</p></section>
+
+<section id="menu"><h2>Menu</h2><ul class="services"><li><strong>Corte masculino</strong><span>Classico, degradê ou moderno, com finalizacao.</span></li><li><strong>Barba</strong><span>Toalha quente, navalha e pos-barba.</span></li><li><strong>Sobrancelha</strong><span>Design rapido na propria cadeira.</span></li><li><strong>Pigmentacao</strong><span>Discreta, para preencher falhas.</span></li><li><strong>Corte infantil</strong><span>Paciencia especial para os pequenos.</span></li></ul></section>
+
+<section id="passos"><h2>Como funciona</h2><ol class="steps"><li><span class="num">1</span><div class="step-body"><strong>Reserva</strong><div>Por WhatsApp, sem fila.</div></div></li><li><span class="num">2</span><div class="step-body"><strong>Cadeira</strong><div>Cafe, conversa e calma.</div></div></li><li><span class="num">3</span><div class="step-body"><strong>Saida</strong><div>Cabelo e barba do jeito que voce pediu.</div></div></li></ol></section>
+
+<section id="avaliacoes"><h2>O que dizem os clientes</h2><div class="reviews"><figure class="review">
+      <div class="review-head"><span class="avatar">JC</span><div><strong>JOÃO CONTA HISTÓRIAS</strong><span class="when">5 meses atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Minha experiência no Tapa no Visu foi simplesmente sensacional!<br><br>Foi a primeira vez que coloquei dread e confesso que cheguei com um frio na barriga. Mas bastaram poucos minutos para perceber que eu estava nas mãos de profissionais extremamente competentes. O resultado ficou muito acima das minhas expectativas! Além da qualidade impecável do trabalho, a aplicação ficou confortável, o acabamento perfeito e a durabilidade me surpreendeu.<br><br>Mais do que mudar o visual, o dread elevou minha autoestima. É incrível como um trabalho bem feito pode fazer a gente se sentir mais confiante.<br><br>O ambiente do salão merece destaque: atendimento acolhedor, comunicação leve e divertida, muita conversa boa, risadas e uma energia contagiante. Você entra para fazer o cabelo e sai com o visual renovado e o coração mais leve.<br><br>Se você está pensando em colocar dread, pode ir sem medo. O pessoal do Tapa no Visu entrega qualidade, profissionalismo e faz tudo com muito carinho.<br><br>Só um aviso: depois que você faz o primeiro, dá vontade de inventar desculpa para voltar ao salão!</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">GP</span><div><strong>Gabi Pimentel</strong><span class="when">8 meses atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>A minha experiência com a profissional Marcela Puga, foi ótima me atendeu super bem é a mesma faz ótimos trabalhos, fazem quase 4 anos que realizo tranças com ela e não tenho oque reclamar, uma profissional exemplar que nos acolhe com o seu carisma sem igual o mesmo digo do seu esposo barbeiro! Super recomendado, para quem quer realizar qualquer tipo de trança ou deseja corta o cabelo e fazer a barba.</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">SP</span><div><strong>Sarah Puga Bader Archangelo</strong><span class="when">8 meses atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Amei o atendimento e o resultado! Profissionais extremamente atenciosos, cuidadosos e caprichosos em cada detalhe. A barbearia é organizada, limpa e transmite muito profissionalismo. O serviço de tranças e cuidados com o cabelo foi impecável, da pra ver o carinho e a dedicação no trabalho. Meu cabelo ficou maravilhoso, exatamente como eu queria e sempre atende as minhas ideias.<br>Com certeza voltarei mais vezes e recomendo de olhos fechados</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">RS</span><div><strong>Rodrigo Silva</strong><span class="when">7 meses atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Um ambiente agradável, com dois profissionais preparados e especialistas em suas profissões. Eu recomendo: venha dar um trato em seu cabelo; você vai gostar do resultado. Deus abençoe grandemente esse casal abençoado. 🙏🏾🙏🏾🙏🏾</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">EM</span><div><strong>elid marcela</strong><span class="when">7 meses atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Equipe nota mil a Marcela e maravilhosa educada excelente profissional nunca foi recebida tem bem em um salão .voltarei mais vezes vcs merecem tudo de bom que Jesus continue abençoando muito a vida de vcs amo esse lugar .</blockquote>
+    </figure></div></section>
+
+<section id="horarios"><h2>Horarios</h2><table class="hours">
+    <tbody><tr class=" "><th>Segunda</th><td>08:30–11:30 · 14:00–19:00</td></tr><tr class=" "><th>Terca</th><td>08:30–11:30 · 14:00–19:00</td></tr><tr class=" "><th>Quarta</th><td>08:30–11:30 · 14:00–19:00</td></tr><tr class=" "><th>Quinta</th><td>08:30–11:30 · 14:00–19:00</td></tr><tr class=" "><th>Sexta</th><td>08:30–11:30 · 14:00–19:00</td></tr><tr class="is-today "><th>Sabado <em>hoje</em></th><td>08:30–16:00</td></tr><tr class=" is-closed"><th>Domingo</th><td>Fechado</td></tr></tbody>
+  </table></section>
+
+<section id="comodidades"><h2>Comodidades</h2><ul class="chips"><li>Entrada com acessibilidade para pessoas em cadeira de rodas</li><li>Estacionamento com acessibilidade para pessoas em cadeira de rodas</li></ul></section>
+
+<section id="faq"><h2>Perguntas frequentes</h2><details class="faq-item"><summary>Atende sem agendar?</summary><p>Quando ha cadeira livre, mas o agendamento garante o horario.</p></details><details class="faq-item"><summary>Aceita cartao?</summary><p>Sim, e Pix.</p></details><details class="faq-item"><summary>Cobra para crianca?</summary><p>Consulte a tabela na recepcao.</p></details></section>
+
+<main></main>
+
+    <section class="gmx gmx-gallery" id="fotos">
+      <div class="kicker">Google Maps · 5 fotos</div>
+      <h2>Fotos publicas do Barbearia Tapa No Visu no Google Maps</h2>
+      <p class="lead">Capa, fotos do perfil e fotos anexadas as avaliacoes, como estao no Google.</p>
+      <details class="gmx-more"><summary>Ver as 5 fotos publicas</summary><div class="grid">
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8Wh7NmraJTEfOaW2oPZLlhyGe8zIYQcaNtKfz7DUtjdY2QUiyb4lxBuko_omR_bACOiUIPx3zhJ9ZW8VbN2qb2xzciv-FchkkveWtUocUaHejbS_PbHuekVAyqNpi77563UG-AVFYA=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-1.jpg" alt="Barbearia Tapa No Visu — Foto publica (destaque)" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto principal do Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WgKuhBpEa4uXOE1GzQt6-UUe2QIrOrqxaZ6cpwwhlNrahZ47Gag4FqtrAU3C8C_7OesONO0aLqueVDH-QoMGy71BNP3F0qa9BGxBlKg_Vr0lGSx4dcElLICUAjJiiw6mMHW0MxFccJpFUtZ=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-2.jpg" alt="Barbearia Tapa No Visu — Foto de JOÃO CONTA HISTÓRIAS no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de JOÃO CONTA HISTÓRIAS no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WhWtEIfErpl5TKL_nNICWepKN4cnjvGGr-T2Mo7pBNPMqBclU7X47CBh_fvNb-RtezHzZnfrm8nw7eAo64NmGFtOIk7oQoZjNHJBxmkq7pL_T5KU0o9c5-I22kE7vX2UjUZ6Ma7CqnGCtbK=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-3.jpg" alt="Barbearia Tapa No Visu — Foto de JOÃO CONTA HISTÓRIAS no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de JOÃO CONTA HISTÓRIAS no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/a-/ALV-UjULIwjVMccVu6OJthc4YoH-OFpBw8uS467Yu6TEijF2ZbtDBdi-=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-4.jpg" alt="Barbearia Tapa No Visu — Foto de Sarah Puga Bader Archangelo no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Sarah Puga Bader Archangelo no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/a/ACg8ocJ4i3747lEOUMLHDmhCgyH45p34YWPuKCzP00KZ_8KTJIQWmw=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-5.png" alt="Barbearia Tapa No Visu — Foto de Gabi Pimentel no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Gabi Pimentel no Google Maps</figcaption>
+          </figure></div></details>
+      <p class="gmx-attrib">Atribuicao: fotos publicas do Google Maps. Clique para abrir em tamanho maior.</p>
+    </section>
+    <section class="gmx gmx-data" id="ficha-google">
+      <div class="kicker">Ficha publica do Google Maps</div>
+      <h2>Informacoes verificadas no Google</h2>
+      <p class="lead">O que o Google mostra quando alguem pesquisa por este negocio. A ficha e parte do site.</p>
+      <div class="cards">
+      <div class="gmx-card gmx-card-wide">
+        <h3>Localizacao</h3>
+        <p>Av. Silvano Faria, 93, Centro, Promissão - São Paulo, 16370-057</p>
+        <p><strong>Plus Code:</strong> F47R+QR Promissão, São Paulo</p>
+        <p><strong>Coordenadas:</strong> -21.535517499999997, -49.857996</p>
+        <div class="gmx-btns">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=-21.535517499999997,-49.857996" target="_blank" rel="noopener">Tracar rota</a>
+          <a href="https://www.google.com/maps/place/Barbearia+Tapa+No+Visu/@-21.54049,-49.85747,13z/data=!4m6!3m5!1s0x94be05647970e8f1:0x56ce2b0d53c7d698!8m2!3d-21.5355175!4d-49.857996!16s%2Fg%2F11jx14ddl8?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Abrir no Google Maps</a>
+          
+        </div>
+      </div>
+      <div class="gmx-card">
+        <h3>Contato</h3>
+        <p><strong>Telefone:</strong> <a href="tel:14991085603">(14) 99108-5603</a></p>
+        <p><strong>WhatsApp:</strong> <a href="https://wa.me/5514991085603" target="_blank" rel="noopener">(14) 99108-5603</a></p>
+        
+        
+      </div>
+      <div class="gmx-card">
+        <h3>Categorias no Google</h3>
+        <ul><li>Barbearia</li></ul>
+      </div>
+      <div class="gmx-card gmx-card-wide">
+        <h3>Horarios da semana</h3>
+        <table style="width:100%;border-collapse:collapse">
+          <tbody><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Segunda</th><td style="padding:6px 8px;color:var(--g-ink)">08:30–11:30 · 14:00–19:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Terca</th><td style="padding:6px 8px;color:var(--g-ink)">08:30–11:30 · 14:00–19:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Quarta</th><td style="padding:6px 8px;color:var(--g-ink)">08:30–11:30 · 14:00–19:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Quinta</th><td style="padding:6px 8px;color:var(--g-ink)">08:30–11:30 · 14:00–19:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Sexta</th><td style="padding:6px 8px;color:var(--g-ink)">08:30–11:30 · 14:00–19:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Sabado (hoje)</th><td style="padding:6px 8px;color:var(--g-ink)">08:30–16:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Domingo</th><td style="padding:6px 8px;color:var(--g-muted)">Fechado</td></tr></tbody>
+        </table>
+      </div>
+      <div class="gmx-card">
+        <h3>Reputacao no Google</h3>
+        <div class="gmx-rating"><span class="num">4,8</span><span class="stars">★★★★★</span></div>
+        <p>60 avaliacoes</p>
+        
+          <div class="gmx-bars"><span>5★</span><span class="bar"><i style="width:93%"></i></span><span style="text-align:right;color:var(--g-muted)">93%</span></div>
+        
+          <div class="gmx-bars"><span>4★</span><span class="bar"><i style="width:3%"></i></span><span style="text-align:right;color:var(--g-muted)">3%</span></div>
+        
+          <div class="gmx-bars"><span>3★</span><span class="bar"><i style="width:0%"></i></span><span style="text-align:right;color:var(--g-muted)">0%</span></div>
+        
+          <div class="gmx-bars"><span>2★</span><span class="bar"><i style="width:0%"></i></span><span style="text-align:right;color:var(--g-muted)">0%</span></div>
+        
+          <div class="gmx-bars"><span>1★</span><span class="bar"><i style="width:3%"></i></span><span style="text-align:right;color:var(--g-muted)">3%</span></div>
+        
+        <p><a href="https://www.google.com/maps/place/Barbearia+Tapa+No+Visu/@-21.54049,-49.85747,13z/data=!4m6!3m5!1s0x94be05647970e8f1:0x56ce2b0d53c7d698!8m2!3d-21.5355175!4d-49.857996!16s%2Fg%2F11jx14ddl8?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Ler todas as avaliacoes</a></p>
+      </div>
+      <div class="gmx-card">
+        <h3>Comodidades e servicos</h3>
+        <ul class="gmx-chips"><li>Entrada com acessibilidade para pessoas em cadeira de rodas</li><li>Estacionamento com acessibilidade para pessoas em cadeira de rodas</li></ul>
+      </div>
+    <div class="gmx-card gmx-card-wide">
+      <details class="gmx-technical">
+        <summary>Dados tecnicos do perfil</summary>
+        <p><strong>Place ID:</strong> ChIJ8ehweWQFvpQRmNbHUw0rzlY<br><strong>CID:</strong> 6254984268704372376<br><strong>Data ID:</strong> 0x94be05647970e8f1:0x56ce2b0d53c7d698<br><strong>Fuso:</strong> America/Sao_Paulo<br><strong>Proprietario:</strong> Barbearia Tapa No Visu (proprietário)</p>
+      </details>
+    </div></div>
+      <p class="gmx-attrib">Fonte: perfil publico no Google Maps, consultado em 19/12/2026.</p>
+    </section><section class="cta" id="contato"><h2>Reservar horario</h2><a href="https://wa.me/5514991085603" class="btn">Reservar horario no WhatsApp</a></section>
+<footer><div>© 2026 Barbearia Tapa No Visu — Centro, Promissão</div><div><a href="https://www.google.com/maps/place/Barbearia+Tapa+No+Visu/@-21.54049,-49.85747,13z/data=!4m6!3m5!1s0x94be05647970e8f1:0x56ce2b0d53c7d698!8m2!3d-21.5355175!4d-49.857996!16s%2Fg%2F11jx14ddl8?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" style="color:inherit">Ver no Google Maps</a></div></footer>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Barbearia Tapa No Visu","telephone":"(14) 99108-5603","address":{"@type":"PostalAddress","streetAddress":"Av. Silvano Faria, 93","addressLocality":"Promissão","addressRegion":"São Paulo","postalCode":"16370-057","addressCountry":"BR"},"aggregateRating":{"@type":"AggregateRating","ratingValue":4.8,"reviewCount":60},"image":["assets/foto-1.jpg","assets/foto-2.jpg","assets/foto-3.jpg","assets/foto-4.jpg","assets/foto-5.png"],"geo":{"@type":"GeoCoordinates","latitude":-21.535517499999997,"longitude":-49.857996},"sameAs":["https://www.google.com/maps/place/Barbearia+Tapa+No+Visu/@-21.54049,-49.85747,13z/data=!4m6!3m5!1s0x94be05647970e8f1:0x56ce2b0d53c7d698!8m2!3d-21.5355175!4d-49.857996!16s%2Fg%2F11jx14ddl8?hl=pt&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"],"hasMap":"https://www.google.com/maps/place/Barbearia+Tapa+No+Visu/@-21.54049,-49.85747,13z/data=!4m6!3m5!1s0x94be05647970e8f1:0x56ce2b0d53c7d698!8m2!3d-21.5355175!4d-49.857996!16s%2Fg%2F11jx14ddl8?hl=pt&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D","identifier":"ChIJ8ehweWQFvpQRmNbHUw0rzlY / 6254984268704372376 / 0x94be05647970e8f1:0x56ce2b0d53c7d698","knowsAbout":["Barbearia"],"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Acessibilidade: Entrada com acessibilidade para pessoas em cadeira de rodas","value":true},{"@type":"LocationFeatureSpecification","name":"Acessibilidade: Estacionamento com acessibilidade para pessoas em cadeira de rodas","value":true}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"08:30","closes":"11:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"14:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"08:30","closes":"11:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"14:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"08:30","closes":"11:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"14:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"08:30","closes":"11:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"14:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"08:30","closes":"11:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"14:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:30","closes":"16:00"}],"review":[{"@type":"Review","author":{"@type":"Person","name":"JOÃO CONTA HISTÓRIAS"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Minha experiência no Tapa no Visu foi simplesmente sensacional!\n\nFoi a primeira vez que coloquei dread e confesso que cheguei com um frio na barriga. Mas bastaram poucos minutos para perceber que eu estava nas mãos de profissionais extremamente competentes. O resultado ficou muito acima das minhas expectativas! Além da qualidade impecável do trabalho, a aplicação ficou confortável, o acabamento perfeito e a durabilidade me surpreendeu.\n\nMais do que mudar o visual, o dread elevou minha autoestima. É incrível como um trabalho bem feito pode fazer a gente se sentir mais confiante.\n\nO ambiente do salão merece destaque: atendimento acolhedor, comunicação leve e divertida, muita conversa boa, risadas e uma energia contagiante. Você entra para fazer o cabelo e sai com o visual renovado e o coração mais leve.\n\nSe você está pensando em colocar dread, pode ir sem medo. O pessoal do Tapa no Visu entrega qualidade, profissionalismo e faz tudo com muito carinho.\n\nSó um aviso: depois que você faz o primeiro, dá vontade de inventar desculpa para voltar ao salão!","datePublished":"2026-07-14T11:42:01.781505Z"},{"@type":"Review","author":{"@type":"Person","name":"Gabi Pimentel"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"A minha experiência com a profissional Marcela Puga, foi ótima me atendeu super bem é a mesma faz ótimos trabalhos, fazem quase 4 anos que realizo tranças com ela e não tenho oque reclamar, uma profissional exemplar que nos acolhe com o seu carisma sem igual o mesmo digo do seu esposo barbeiro! Super recomendado, para quem quer realizar qualquer tipo de trança ou deseja corta o cabelo e fazer a barba.","datePublished":"2026-04-15T16:49:13.952572Z"},{"@type":"Review","author":{"@type":"Person","name":"Sarah Puga Bader Archangelo"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Amei o atendimento e o resultado! Profissionais extremamente atenciosos, cuidadosos e caprichosos em cada detalhe. A barbearia é organizada, limpa e transmite muito profissionalismo. O serviço de tranças e cuidados com o cabelo foi impecável, da pra ver o carinho e a dedicação no trabalho. Meu cabelo ficou maravilhoso, exatamente como eu queria e sempre atende as minhas ideias.\nCom certeza voltarei mais vezes e recomendo de olhos fechados","datePublished":"2026-04-15T12:05:57.059784Z"},{"@type":"Review","author":{"@type":"Person","name":"Rodrigo Silva"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Um ambiente agradável, com dois profissionais preparados e especialistas em suas profissões. Eu recomendo: venha dar um trato em seu cabelo; você vai gostar do resultado. Deus abençoe grandemente esse casal abençoado. 🙏🏾🙏🏾🙏🏾","datePublished":"2026-05-17T11:26:59.410666Z"},{"@type":"Review","author":{"@type":"Person","name":"elid marcela"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Equipe nota mil a Marcela e maravilhosa educada excelente profissional nunca foi recebida tem bem em um salão .voltarei mais vezes vcs merecem tudo de bom que Jesus continue abençoando muito a vida de vcs amo esse lugar .","datePublished":"2026-04-24T14:23:12.876187Z"}]}</script>
+</body>
+</html>
